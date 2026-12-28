@@ -20,7 +20,7 @@ a:hover{text-decoration:underline}
 /* Nav */
 nav{position:sticky;top:0;z-index:10;background:rgba(10,22,40,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
-.logo{font-weight:800;letter-spacing:.5px;font-size:1.05rem;color:var(--text)}
+.logo{text-decoration:none;font-weight:800;letter-spacing:.5px;font-size:1.05rem;color:var(--text)}
 .logo span{color:var(--accent)}
 .navlinks{display:flex;gap:26px;font-size:.92rem}
 .navlinks a{color:var(--muted)}
@@ -145,12 +145,12 @@ if("scrollRestoration" in history) history.scrollRestoration="manual";
 window.addEventListener("load",function(){ if(!location.hash) window.scrollTo(0,0); });
 </script>
 </head>
-<body>
+<body id="top">
 
 <nav><div class="wrap">
-  <div class="logo">Syed <span>Altaf</span></div>
+  <a class="logo" href="#top" aria-label="Syed Altaf — home">Syed <span>Altaf</span></a>
   <div class="navlinks">
-    <a href="#awards">Certifications</a><a href="#dashboards">Dashboards</a><a href="#experience">Experience</a>
+    <a href="#top">Home</a><a href="#awards">Certifications</a><a href="#dashboards">Dashboards</a><a href="#experience">Experience</a>
     <a href="#skills">Skills</a><a href="#contact">Contact</a><a href="Syed_Altaf_CV.pdf" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">CV ↗</a>
   </div>
 </div></nav>
