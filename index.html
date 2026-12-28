@@ -85,6 +85,7 @@ h2{font-size:clamp(1.7rem,3.6vw,2.3rem);font-weight:800;margin-bottom:14px}
 .medal{flex:0 0 auto;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.35rem;background:rgba(245,196,81,.14);border:1px solid rgba(245,196,81,.4)}
 .award p{color:var(--muted);font-size:.93rem}
 .card.award img.certimg{width:100%;height:auto;max-height:560px;object-fit:contain;object-position:center;background:#fff;border-radius:10px;margin-bottom:10px;display:block}
+.scrollwrap{position:relative}.scrollbtn{position:absolute;top:42%;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(10,22,40,.82);color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}.scrollbtn:hover{background:rgba(45,212,191,.35)}.scrollbtn.prev{left:6px}.scrollbtn.next{right:6px}
 .scrollbox{scroll-behavior:smooth;display:flex;gap:18px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .scrollbox .card{flex:0 0 100%;scroll-snap-align:center}
 .scrollhint{color:var(--muted);font-size:.88rem;margin-top:2px}
@@ -239,7 +240,7 @@ window.addEventListener("load",function(){ if(!location.hash) window.scrollTo(0,
   <div class="kicker">Certifications, recognition &amp; education</div>
   <h2>Certifications, awards and education</h2>
   <p class="sub">Recognised for impact, and still learning — currently pursuing an MBA in HR. Auto-scrolling — hover or touch to pause · scroll sideways to see all awards and course certificates.</p>
-  <div class="scrollbox" aria-label="Awards, education and certifications — scroll sideways">
+  <div class="scrollwrap"><button class="scrollbtn prev" type="button" aria-label="Previous">‹</button><div class="scrollbox" aria-label="Certifications and awards">
     <div class="card award reveal"><a href="https://www.coursera.org/account/accomplishments/specialization/66XD8I7I56DU" target="_blank" rel="noopener"><img class="certimg" src="certificate-google-data-analytics.jpg" alt="Google Data Analytics Professional Certificate, Syed Altaf, Jan 14 2025"></a><div><h3>Google Data Analytics Specialization</h3><p>Google on Coursera — Jan 2025</p></div></div>
     <div class="card award reveal"><a href="https://www.coursera.org/account/accomplishments/verify/NJ7AD6GUZTFC" target="_blank" rel="noopener"><img class="certimg" src="certificate-visual-analytics-tableau.jpg" alt="Visual Analytics with Tableau certificate, UC Davis, Syed Altaf"></a><div><h3>Visual Analytics with Tableau</h3><p>UC Davis on Coursera — 2019</p></div></div>
     <div class="card award reveal"><a href="https://www.coursera.org/account/accomplishments/verify/6HMJVDH87N3D" target="_blank" rel="noopener"><img class="certimg" src="certificate-sql-for-data-science.jpg" alt="SQL for Data Science certificate, UC Davis, Syed Altaf"></a><div><h3>SQL for Data Science</h3><p>UC Davis on Coursera — 2019</p></div></div>
@@ -249,7 +250,7 @@ window.addEventListener("load",function(){ if(!location.hash) window.scrollTo(0,
     <div class="card award reveal"><div class="medal">🏆</div><div><h3>Ace Award</h3><p>Broadridge — 2026</p></div></div>
     <div class="card award reveal"><div class="medal">🤝</div><div><h3>Team Collaboration Award</h3><p>Avance Consulting — 2024</p></div></div>
     <div class="card award reveal"><div class="medal">🎓</div><div><h3>MBA in Human Resources</h3><p>Symbiosis University, Pune — pursuing</p></div></div>
-  </div>
+  </div><button class="scrollbtn next" type="button" aria-label="Next">›</button></div>
 </div></section>
 
 <section id="dashboards" class="alt"><div class="wrap">
@@ -458,7 +459,7 @@ function copyTemplate(btn){
 }
 </script>
 <script>
-(function(){var box=document.querySelector('.scrollbox');if(!box)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var paused=false;['mouseenter','touchstart','focusin'].forEach(function(e){box.addEventListener(e,function(){paused=true},{passive:true})});['mouseleave','touchend','focusout'].forEach(function(e){box.addEventListener(e,function(){paused=false},{passive:true})});setInterval(function(){if(paused||document.hidden)return;var card=box.querySelector('.card');var step=card?card.offsetWidth+16:300;if(box.scrollLeft+box.clientWidth>=box.scrollWidth-10){box.scrollTo({left:0,behavior:'smooth'})}else{box.scrollBy({left:step,behavior:'smooth'})}},2800)})();
+(function(){var box=document.querySelector('.scrollbox');if(!box)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var paused=false;['mouseenter','touchstart','focusin'].forEach(function(e){box.addEventListener(e,function(){paused=true},{passive:true})});['mouseleave','touchend','focusout'].forEach(function(e){box.addEventListener(e,function(){paused=false},{passive:true})});function stepBox(dir){var card=box.querySelector('.card');var step=card?card.offsetWidth+18:320;paused=true;box.scrollBy({left:dir*step,behavior:'smooth'});setTimeout(function(){paused=false},6000)}var pb=document.querySelector('.scrollbtn.prev'),nb=document.querySelector('.scrollbtn.next');if(pb)pb.addEventListener('click',function(){stepBox(-1)});if(nb)nb.addEventListener('click',function(){stepBox(1)});setInterval(function(){if(paused||document.hidden)return;var card=box.querySelector('.card');var step=card?card.offsetWidth+16:300;if(box.scrollLeft+box.clientWidth>=box.scrollWidth-10){box.scrollTo({left:0,behavior:'smooth'})}else{box.scrollBy({left:step,behavior:'smooth'})}},2800)})();
 </script>
 </body>
 </html>
