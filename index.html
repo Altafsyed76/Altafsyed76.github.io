@@ -84,6 +84,9 @@ h2{font-size:clamp(1.7rem,3.6vw,2.3rem);font-weight:800;margin-bottom:14px}
 .award{display:flex;gap:16px;align-items:flex-start}
 .medal{flex:0 0 auto;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.35rem;background:rgba(245,196,81,.14);border:1px solid rgba(245,196,81,.4)}
 .award p{color:var(--muted);font-size:.93rem}
+.scrollbox{display:flex;gap:18px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.scrollbox .card{flex:0 0 min(320px,85vw);scroll-snap-align:start}
+.scrollhint{color:var(--muted);font-size:.88rem;margin-top:2px}
 
 /* Contact */
 .contact{text-align:center;background:radial-gradient(640px 320px at 50% -20%,rgba(56,189,248,.2),transparent 60%),var(--navy2)}
@@ -371,16 +374,19 @@ window.addEventListener("load",function(){ if(!location.hash) window.scrollTo(0,
 </div></section>
 
 <section id="awards"><div class="wrap">
-  <div class="kicker">Recognition &amp; education</div>
-  <h2>Awards and education</h2>
-  <p class="sub">Recognised for impact, and still learning — currently pursuing an MBA in HR.</p>
-  <div class="grid">
+  <div class="kicker">Recognition, education &amp; certifications</div>
+  <h2>Awards, education and certifications</h2>
+  <p class="sub">Recognised for impact, and still learning — currently pursuing an MBA in HR. Scroll sideways to see all awards and course certificates.</p>
+  <div class="scrollbox" aria-label="Awards, education and certifications — scroll sideways">
     <div class="card award reveal"><div class="medal">🏆</div><div><h3>Ace Award</h3><p>Broadridge — 2026</p></div></div>
     <div class="card award reveal"><div class="medal">🤝</div><div><h3>Team Collaboration Award</h3><p>Avance Consulting — 2024</p></div></div>
     <div class="card award reveal"><div class="medal">⭐</div><div><h3>Rockstar Data Wizard</h3><p>Avance Consulting — 2023</p></div></div>
     <div class="card award reveal"><div class="medal">🎓</div><div><h3>MBA in Human Resources</h3><p>Symbiosis University, Pune — pursuing</p></div></div>
+    <div class="card award reveal"><div class="medal">📊</div><div><h3>Google Analytics</h3><p>Google — course certificate</p></div></div>
+    <div class="card award reveal"><div class="medal">📜</div><div><h3>Visual Analytics with Tableau</h3><p>UC Davis on Coursera — 2019</p></div></div>
     <div class="card award reveal"><div class="medal">📜</div><div><h3>SQL for Data Science</h3><p>UC Davis on Coursera — 2019</p></div></div>
   </div>
+  <p class="scrollhint">← Scroll sideways for certificates →</p>
 </div></section>
 
 <section id="contact" class="contact"><div class="wrap">
