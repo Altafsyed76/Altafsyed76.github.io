@@ -84,7 +84,8 @@ h2{font-size:clamp(1.7rem,3.6vw,2.3rem);font-weight:800;margin-bottom:14px}
 .award{display:flex;gap:16px;align-items:flex-start}
 .medal{flex:0 0 auto;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.35rem;background:rgba(245,196,81,.14);border:1px solid rgba(245,196,81,.4)}
 .award p{color:var(--muted);font-size:.93rem}
-.scrollbox{display:flex;gap:18px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.card.award img.certimg{width:100%;height:230px;object-fit:cover;object-position:top;border-radius:10px;margin-bottom:10px;display:block}
+.scrollbox{scroll-behavior:smooth;display:flex;gap:18px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .scrollbox .card{flex:0 0 min(320px,85vw);scroll-snap-align:start}
 .scrollhint{color:var(--muted);font-size:.88rem;margin-top:2px}
 
@@ -148,8 +149,8 @@ window.addEventListener("load",function(){ if(!location.hash) window.scrollTo(0,
 <nav><div class="wrap">
   <div class="logo">Syed <span>Altaf</span></div>
   <div class="navlinks">
-    <a href="#dashboards">Dashboards</a><a href="#experience">Experience</a>
-    <a href="#skills">Skills</a><a href="#awards">Awards</a><a href="#contact">Contact</a><a href="Syed_Altaf_CV.pdf" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">CV ↗</a>
+    <a href="#awards">Certifications</a><a href="#dashboards">Dashboards</a><a href="#experience">Experience</a>
+    <a href="#skills">Skills</a><a href="#contact">Contact</a><a href="Syed_Altaf_CV.pdf" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">CV ↗</a>
   </div>
 </div></nav>
 
@@ -232,6 +233,24 @@ window.addEventListener("load",function(){ if(!location.hash) window.scrollTo(0,
     <div class="card reveal"><div class="service-num">02</div><h3>Workday reporting</h3><p>Custom reports built to stakeholder requirements, with accurate extraction and on-time delivery.</p></div>
     <div class="card reveal"><div class="service-num">03</div><h3>Automation &amp; data quality</h3><p>SQL, ETL, Power Query and macros that remove repetitive manual reporting and reduce errors.</p></div>
   </div>
+</div></section>
+
+<section id="awards"><div class="wrap">
+  <div class="kicker">Certifications, recognition &amp; education</div>
+  <h2>Certifications, awards and education</h2>
+  <p class="sub">Recognised for impact, and still learning — currently pursuing an MBA in HR. Auto-scrolling — hover or touch to pause · scroll sideways to see all awards and course certificates.</p>
+  <div class="scrollbox" aria-label="Awards, education and certifications — scroll sideways">
+    <div class="card award reveal"><a href="https://www.coursera.org/account/accomplishments/specialization/66XD8I7I56DU" target="_blank" rel="noopener"><img class="certimg" src="google-data-analytics-certificate.jpg" alt="Google Data Analytics Certificate completed"></a><div><h3>Google Data Analytics Specialization</h3><p>Google on Coursera — Jan 2025</p></div></div>
+    <div class="card award reveal"><div class="medal">📜</div><div><h3>Visual Analytics with Tableau</h3><p>UC Davis on Coursera — 2019</p></div></div>
+    <div class="card award reveal"><div class="medal">📜</div><div><h3>SQL for Data Science</h3><p>UC Davis on Coursera — 2019</p></div></div>
+    <div class="card award reveal"><div class="medal">🏆</div><div><h3>Ace Award</h3><p>Broadridge — 2026</p></div></div>
+    <div class="card award reveal"><div class="medal">🤝</div><div><h3>Team Collaboration Award</h3><p>Avance Consulting — 2024</p></div></div>
+    <div class="card award reveal"><img class="certimg" src="award-rockstar-data-wizard.jpg" alt="Rockstar Data Wizard trophy, Avance Consulting"><div><h3>Rockstar Data Wizard</h3><p>Avance Consulting — 2023</p></div></div>
+    <div class="card award reveal"><img class="certimg" src="award-avance-6-years.jpg" alt="Avance Consulting 6 years Outstanding Contribution award"><div><h3>6 Years Outstanding Contribution</h3><p>Avance Consulting</p></div></div>
+    <div class="card award reveal"><img class="certimg" src="award-avance-5-years.jpg" alt="Avance Consulting 5 years Outstanding Contribution award"><div><h3>5 Years Outstanding Contribution</h3><p>Avance Consulting</p></div></div>
+    <div class="card award reveal"><div class="medal">🎓</div><div><h3>MBA in Human Resources</h3><p>Symbiosis University, Pune — pursuing</p></div></div>
+  </div>
+  <p class="scrollhint">← Scroll sideways for certificates →</p>
 </div></section>
 
 <section id="dashboards" class="alt"><div class="wrap">
@@ -373,21 +392,6 @@ window.addEventListener("load",function(){ if(!location.hash) window.scrollTo(0,
   </div>
 </div></section>
 
-<section id="awards"><div class="wrap">
-  <div class="kicker">Certifications, recognition &amp; education</div>
-  <h2>Certifications, awards and education</h2>
-  <p class="sub">Recognised for impact, and still learning — currently pursuing an MBA in HR. Scroll sideways to see all awards and course certificates.</p>
-  <div class="scrollbox" aria-label="Awards, education and certifications — scroll sideways">
-    <div class="card award reveal"><div class="medal">📊</div><div><h3>Google Data Analytics Specialization</h3><p>Google on Coursera — Jan 2025</p></div></div>
-    <div class="card award reveal"><div class="medal">📜</div><div><h3>Visual Analytics with Tableau</h3><p>UC Davis on Coursera — 2019</p></div></div>
-    <div class="card award reveal"><div class="medal">📜</div><div><h3>SQL for Data Science</h3><p>UC Davis on Coursera — 2019</p></div></div>
-    <div class="card award reveal"><div class="medal">🏆</div><div><h3>Ace Award</h3><p>Broadridge — 2026</p></div></div>
-    <div class="card award reveal"><div class="medal">🤝</div><div><h3>Team Collaboration Award</h3><p>Avance Consulting — 2024</p></div></div>
-    <div class="card award reveal"><div class="medal">⭐</div><div><h3>Rockstar Data Wizard</h3><p>Avance Consulting — 2023</p></div></div>
-    <div class="card award reveal"><div class="medal">🎓</div><div><h3>MBA in Human Resources</h3><p>Symbiosis University, Pune — pursuing</p></div></div>
-  </div>
-  <p class="scrollhint">← Scroll sideways for certificates →</p>
-</div></section>
 
 <section id="contact" class="contact"><div class="wrap">
   <div class="kicker">Contact</div>
@@ -453,6 +457,9 @@ function copyTemplate(btn){
   const text="To: "+TO+"\nSubject: "+SUBJECT+"\n\n"+BODY;
   if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>{btn.textContent="Copied \u2713 — paste it in your email";});}
 }
+</script>
+<script>
+(function(){var box=document.querySelector('.scrollbox');if(!box)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var paused=false;['mouseenter','touchstart','focusin'].forEach(function(e){box.addEventListener(e,function(){paused=true},{passive:true})});['mouseleave','touchend','focusout'].forEach(function(e){box.addEventListener(e,function(){paused=false},{passive:true})});setInterval(function(){if(paused||document.hidden)return;var card=box.querySelector('.card');var step=card?card.offsetWidth+16:300;if(box.scrollLeft+box.clientWidth>=box.scrollWidth-10){box.scrollTo({left:0,behavior:'smooth'})}else{box.scrollBy({left:step,behavior:'smooth'})}},2800)})();
 </script>
 </body>
 </html>
