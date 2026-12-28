@@ -116,6 +116,23 @@ details.more summary::-webkit-details-marker{display:none}
 details.more summary::after{content:" ▾"}
 details.more[open ] summary::after{content:" ▴"}
 details.more ul{margin-top:10px}
+
+.profile-row{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.profile-row img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:center 22%;border:3px solid rgba(45,212,191,.65);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.profile-row .who b{display:block;font-size:1.05rem}
+.profile-row .who span{color:var(--muted);font-size:.92rem}
+.modal{position:fixed;inset:0;background:rgba(4,12,22,.72);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.open{display:flex}
+.modal-box{background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:520px;width:100%;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.modal-box h3{font-size:1.35rem;margin-bottom:8px}
+.modal-box p{color:var(--muted);font-size:.95rem;margin-bottom:20px}
+.modal-box .opts{display:grid;gap:11px}
+.modal-box .opts a,.modal-box .opts button{text-align:center;padding:13px;border-radius:10px;font-weight:800;font-size:.97rem;cursor:pointer;font-family:inherit}
+.opt-gmail{background:#fff;color:#1a1a1a;border:0}
+.opt-outlook{background:#0f6cbd;color:#fff;border:0}
+.opt-mail{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#06202b;border:0}
+.opt-copy{background:transparent;color:var(--text);border:1px solid var(--line)}
+.modal-close{float:right;background:none;border:0;color:var(--muted);font-size:1.4rem;cursor:pointer;line-height:1}
 </style>
 </head>
 <body>
@@ -129,12 +146,13 @@ details.more ul{margin-top:10px}
 </div></nav>
 
 <header class="hero"><div class="wrap"><div class="hero-grid"><div>
+  <div class="profile-row"><img src="altaf.jpg" alt="Syed Altaf"><div class="who"><b>Syed Altaf</b><span>HR Analytics · Data Analyst · Hyderabad</span></div></div>
   <span class="eyebrow">HR Analytics · People Data · Power BI</span>
   <h1>Syed Altaf<br><span class="grad">turns workforce data<br>into decisions.</span></h1>
   <div class="role">HR Analytics | Data Analyst — Hyderabad, India</div>
   <p class="lead">Nearly 10 years across HR operations, people analytics and Talent Acquisition reporting. I build the Power BI dashboards and Workday reports HR leaders actually use — headcount, attrition, workforce movement, time-to-fill and offer acceptance, in one clear view.</p>
   <div class="cta">
-    <a class="btn btn-primary" href="mailto:syedaltaf@outlook.com">Get in touch</a>
+    <a class="btn btn-primary" href="#" onclick="openContact(event)">Get in touch</a>
     <a class="btn btn-ghost" href="https://www.linkedin.com/in/syedaltaf-data-analyst" target="_blank" rel="noopener">LinkedIn profile</a>
     <a class="btn btn-ghost" href="Syed_Altaf_CV.pdf" target="_blank" rel="noopener">Preview CV</a>
     <a class="btn btn-ghost" href="Syed_Altaf_CV.pdf" download>⬇ Download CV</a>
@@ -343,7 +361,7 @@ details.more ul{margin-top:10px}
   <h2>Let's talk about your people data</h2>
   <p class="sub">Open to HR Analytics, People Analytics, BI and Data Analyst roles — Hyderabad, remote India, Gulf and Asia-Pacific.</p>
   <div class="cta" style="justify-content:center">
-    <a class="btn btn-primary" href="mailto:syedaltaf@outlook.com">syedaltaf@outlook.com</a>
+    <a class="btn btn-primary" href="#" onclick="openContact(event)">Email me — syedaltaf@outlook.com</a>
     <a class="btn btn-ghost" href="https://www.linkedin.com/in/syedaltaf-data-analyst" target="_blank" rel="noopener">Connect on LinkedIn</a>
     <a class="btn btn-ghost" href="Syed_Altaf_CV.pdf" download>⬇ Download CV</a>
   </div>
@@ -354,6 +372,54 @@ details.more ul{margin-top:10px}
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+<div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-label="Contact Syed Altaf">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeContact()" aria-label="Close">×</button>
+    <h3>Email Syed Altaf</h3>
+    <p>Choose your email app — a ready-to-send template will open, addressed to <b>syedaltaf@outlook.com</b>. Just fill in the role and company.</p>
+    <div class="opts">
+      <a class="opt-gmail" id="gmailLink" href="#" target="_blank" rel="noopener">Open in Gmail</a>
+      <a class="opt-outlook" id="outlookLink" href="#" target="_blank" rel="noopener">Open in Outlook</a>
+      <a class="opt-mail" id="mailtoLink" href="#">Open in my mail app</a>
+      <button class="opt-copy" onclick="copyTemplate(this)">Copy email template</button>
+    </div>
+  </div>
+</div>
+<script>
+const TO="syedaltaf@outlook.com";
+const SUBJECT="Opportunity for Syed Altaf \u2014 HR Analytics / Data Analyst";
+const BODY=[
+"Hi Altaf,",
+"",
+"I came across your profile and website (altafsyed76.github.io) and would like to discuss an opportunity with you.",
+"",
+"Role:",
+"Company:",
+"Location:",
+"",
+"Please let me know a convenient time to connect, or feel free to share your updated CV.",
+"",
+"Regards,",
+"[Your name]",
+"[Your phone number]"
+].join("\n");
+function openContact(e){
+  if(e) e.preventDefault();
+  const su=encodeURIComponent(SUBJECT), bo=encodeURIComponent(BODY);
+  document.getElementById("gmailLink").href="https://mail.google.com/mail/?view=cm&fs=1&to="+TO+"&su="+su+"&body="+bo;
+  document.getElementById("outlookLink").href="https://outlook.live.com/mail/0/deeplink/compose?to="+TO+"&subject="+su+"&body="+bo;
+  document.getElementById("mailtoLink").href="mailto:"+TO+"?subject="+su+"&body="+bo;
+  document.getElementById("contactModal").classList.add("open");
+}
+function closeContact(){document.getElementById("contactModal").classList.remove("open")}
+document.getElementById("contactModal").addEventListener("click",function(e){if(e.target===this)closeContact()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeContact()});
+function copyTemplate(btn){
+  const text="To: "+TO+"\nSubject: "+SUBJECT+"\n\n"+BODY;
+  if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>{btn.textContent="Copied \u2713 — paste it in your email";});}
+}
 </script>
 </body>
 </html>
