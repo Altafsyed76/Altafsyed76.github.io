@@ -91,6 +91,24 @@ h2{font-size:clamp(1.7rem,3.6vw,2.3rem);font-weight:800;margin-bottom:14px}
 footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;text-align:center}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
+
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.mock{background:#0d1e33;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.mock-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;color:var(--muted);font-size:.85rem;font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.kpi{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi b{display:block;font-size:1.25rem;color:#fff}.kpi span{color:var(--muted);font-size:.76rem}
+.kpi em{font-style:normal;color:var(--accent);font-size:.78rem;font-weight:800}
+.panel{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.panel h4{font-size:.86rem;color:var(--muted);margin-bottom:10px;letter-spacing:.4px}
+.snapshot{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
+@media(max-width:850px){.snapshot{grid-template-columns:1fr}}
+.fact{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid var(--line)}
+.fact:last-child{border-bottom:0}.fact span{color:var(--muted)}.fact b{text-align:right}
+.service-num{font-size:2rem;font-weight:800;color:rgba(45,212,191,.35);line-height:1;margin-bottom:12px}
+.note{color:var(--muted);font-size:.88rem;margin-top:14px}
 </style>
 </head>
 <body>
@@ -99,11 +117,11 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   <div class="logo">Syed <span>Altaf</span></div>
   <div class="navlinks">
     <a href="#dashboards">Dashboards</a><a href="#experience">Experience</a>
-    <a href="#skills">Skills</a><a href="#awards">Awards</a><a href="#contact">Contact</a>
+    <a href="#skills">Skills</a><a href="#awards">Awards</a><a href="#contact">Contact</a><a href="Syed_Altaf_CV.pdf" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">CV ↗</a>
   </div>
 </div></nav>
 
-<header class="hero"><div class="wrap">
+<header class="hero"><div class="wrap"><div class="hero-grid"><div>
   <span class="eyebrow">HR Analytics · People Data · Power BI</span>
   <h1>Syed Altaf<br><span class="grad">turns workforce data<br>into decisions.</span></h1>
   <div class="role">HR Analytics | Data Analyst — Hyderabad, India</div>
@@ -111,7 +129,8 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   <div class="cta">
     <a class="btn btn-primary" href="mailto:syedaltaf@outlook.com">Get in touch</a>
     <a class="btn btn-ghost" href="https://www.linkedin.com/in/syed-altaf-hr-data-analyst" target="_blank" rel="noopener">LinkedIn profile</a>
-    <a class="btn btn-ghost" href="#dashboards">See my dashboards</a>
+    <a class="btn btn-ghost" href="Syed_Altaf_CV.pdf" target="_blank" rel="noopener">Preview CV</a>
+    <a class="btn btn-ghost" href="Syed_Altaf_CV.pdf" download>⬇ Download CV</a>
   </div>
   <div class="stats">
     <div class="stat"><b>~10 yrs</b><span>HR operations &amp; analytics experience</span></div>
@@ -119,9 +138,70 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
     <div class="stat"><b>Workday</b><span>Custom reporting for HR stakeholders</span></div>
     <div class="stat"><b>3 awards</b><span>Ace, Team Collaboration &amp; Rockstar Data Wizard</span></div>
   </div>
+</div>
+<div class="mock reveal in" aria-label="Power BI HR dashboard preview">
+  <div class="mock-head"><span><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#f5c451"></span><span class="dot" style="background:#2dd4bf"></span> Power BI · HRBP Dashboard</span><span>Live view</span></div>
+  <div class="kpis">
+    <div class="kpi"><span>Headcount</span><b>Workforce</b><em>▲ movement tracked</em></div>
+    <div class="kpi"><span>Attrition</span><b>Turnover</b><em>trend by month</em></div>
+    <div class="kpi"><span>Hiring</span><b>Time-to-fill</b><em>funnel view</em></div>
+  </div>
+  <div class="panel"><h4>HEADCOUNT &amp; ATTRITION TREND</h4>
+    <svg viewBox="0 0 520 170" width="100%" role="img" aria-label="Dashboard trend chart">
+      <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
+      <g stroke="rgba(148,184,220,.18)"><line x1="30" y1="20" x2="500" y2="20"/><line x1="30" y1="65" x2="500" y2="65"/><line x1="30" y1="110" x2="500" y2="110"/><line x1="30" y1="150" x2="500" y2="150"/></g>
+      <path d="M30,132 C90,118 120,86 175,94 C230,102 255,58 315,66 C375,74 405,34 500,26 L500,150 L30,150 Z" fill="rgba(56,189,248,.16)"/>
+      <path d="M30,132 C90,118 120,86 175,94 C230,102 255,58 315,66 C375,74 405,34 500,26" fill="none" stroke="url(#g1)" stroke-width="4" stroke-linecap="round"/>
+      <g fill="#2dd4bf"><circle cx="175" cy="94" r="5"/><circle cx="315" cy="66" r="5"/><circle cx="500" cy="26" r="5"/></g>
+      <g fill="#f5c451"><rect x="55" y="104" width="26" height="46" rx="5"/><rect x="125" y="88" width="26" height="62" rx="5" opacity=".85"/><rect x="195" y="96" width="26" height="54" rx="5" opacity=".7"/><rect x="265" y="70" width="26" height="80" rx="5" opacity=".85"/><rect x="335" y="58" width="26" height="92" rx="5"/><rect x="405" y="42" width="26" height="108" rx="5" opacity=".9"/></g>
+    </svg>
+  </div>
+  <div class="panel" style="margin-bottom:0"><h4>RECRUITMENT FUNNEL</h4>
+    <svg viewBox="0 0 520 92" width="100%" role="img" aria-label="Recruitment funnel chart">
+      <g font-family="Segoe UI,Arial" font-size="13" fill="#eaf2fa" font-weight="700">
+      <rect x="20" y="6" width="430" height="20" rx="6" fill="#2dd4bf"/><text x="34" y="21" fill="#06202b">Applications</text>
+      <rect x="55" y="32" width="360" height="20" rx="6" fill="#38bdf8"/><text x="69" y="47" fill="#06202b">Screened</text>
+      <rect x="95" y="58" width="280" height="20" rx="6" fill="#f5c451"/><text x="109" y="73" fill="#3a2a05">Interviews → Offers</text></g>
+    </svg>
+  </div>
+  <p class="note">Illustrative preview of the dashboard style I build — HRBP &amp; Talent Acquisition reporting in Power BI.</p>
+</div>
+</div>
 </div></header>
 
-<section id="dashboards"><div class="wrap">
+
+<section id="about"><div class="wrap">
+  <div class="kicker">About me</div>
+  <h2>People analytics, explained clearly</h2>
+  <p class="sub">I partner with HR Business Partners and Talent Acquisition teams to replace manual spreadsheet cycles with trusted, automated reporting — so workforce decisions are based on evidence, not guesswork.</p>
+  <div class="snapshot">
+    <div class="card reveal">
+      <h3>What I do best</h3>
+      <p style="margin-top:10px">Build HRBP and recruitment dashboards in Power BI, create custom Workday reports to business requirements, clean and model HR data with SQL and Power Query, and present findings in a way leaders can act on the same day.</p>
+      <div class="chips"><span class="chip">Headcount &amp; attrition</span><span class="chip">Time-to-fill</span><span class="chip">Offer acceptance</span><span class="chip">Workforce planning</span><span class="chip">Audit reporting</span><span class="chip">HRMS / ETL</span></div>
+      <div class="cta" style="margin-top:26px">
+        <a class="btn btn-primary" href="Syed_Altaf_CV.pdf" download>⬇ Download my CV</a>
+        <a class="btn btn-ghost" href="Syed_Altaf_CV.pdf" target="_blank" rel="noopener">Preview CV</a>
+      </div>
+    </div>
+    <div class="card reveal">
+      <h3>Recruiter snapshot</h3>
+      <div class="fact"><span>Based in</span><b>Hyderabad, India</b></div>
+      <div class="fact"><span>Open to</span><b>Hyderabad · Remote India · Gulf · Asia-Pacific</b></div>
+      <div class="fact"><span>Roles</span><b>HR Analytics · People Analytics · BI / Data Analyst</b></div>
+      <div class="fact"><span>Core tools</span><b>Power BI · Workday · SQL · Advanced Excel</b></div>
+      <div class="fact"><span>Languages</span><b>English · Hindi · Urdu</b></div>
+      <div class="fact"><span>Education</span><b>MBA HR (pursuing), Symbiosis Pune</b></div>
+    </div>
+  </div>
+  <div class="grid" style="margin-top:22px">
+    <div class="card reveal"><div class="service-num">01</div><h3>Dashboard design</h3><p>Executive-ready Power BI views for HRBPs and TA leaders — KPIs first, drill-downs when you need them.</p></div>
+    <div class="card reveal"><div class="service-num">02</div><h3>Workday reporting</h3><p>Custom reports built to stakeholder requirements, with accurate extraction and on-time delivery.</p></div>
+    <div class="card reveal"><div class="service-num">03</div><h3>Automation &amp; data quality</h3><p>SQL, ETL, Power Query and macros that remove repetitive manual reporting and reduce errors.</p></div>
+  </div>
+</div></section>
+
+<section id="dashboards" class="alt"><div class="wrap">
   <div class="kicker">Selected work</div>
   <h2>Dashboards I've built in Power BI</h2>
   <p class="sub">Interactive reporting built with HR Business Partners and Talent Acquisition teams, replacing manual spreadsheet cycles with live, trusted views.</p>
@@ -131,6 +211,13 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
       <h3>HR Business Partner dashboard</h3>
       <p>Headcount, attrition, turnover trends, employee movement and workforce demographics — one view to support workforce planning and spot risk early.</p>
       <div class="bars"><div class="bar"><i style="width:88%"></i></div><div class="bar"><i style="width:64%"></i></div><div class="bar"><i style="width:76%"></i></div></div>
+      
+      <svg viewBox="0 0 220 120" width="100%" style="margin-top:18px" role="img" aria-label="Workforce demographics donut chart">
+        <circle cx="60" cy="60" r="42" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="18"/>
+        <circle cx="60" cy="60" r="42" fill="none" stroke="#2dd4bf" stroke-width="18" stroke-dasharray="165 264" transform="rotate(-90 60 60)"/>
+        <circle cx="60" cy="60" r="42" fill="none" stroke="#f5c451" stroke-width="18" stroke-dasharray="66 264" stroke-dashoffset="-165" transform="rotate(-90 60 60)"/>
+        <g fill="#a9bfd4" font-family="Segoe UI,Arial" font-size="12"><text x="122" y="42">● Workforce mix</text><text x="122" y="66">● Movement</text><text x="122" y="90">● Turnover trend</text></g>
+      </svg>
       <div class="chips"><span class="chip">Headcount</span><span class="chip">Attrition</span><span class="chip">Workforce planning</span></div>
     </div>
     <div class="card reveal">
@@ -150,7 +237,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   </div>
 </div></section>
 
-<section id="experience" class="alt"><div class="wrap">
+<section id="experience"><div class="wrap">
   <div class="kicker">Career</div>
   <h2>Experience</h2>
   <p class="sub">From MIS reporting to HR analytics leadership support — a decade of making workforce numbers clear, accurate and useful.</p>
@@ -186,7 +273,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   </div>
 </div></section>
 
-<section id="skills"><div class="wrap">
+<section id="skills" class="alt"><div class="wrap">
   <div class="kicker">Toolkit</div>
   <h2>Skills</h2>
   <p class="sub">The core stack behind the dashboards — analytics first, tools in service of the question.</p>
@@ -198,7 +285,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   </div>
 </div></section>
 
-<section id="awards" class="alt"><div class="wrap">
+<section id="awards"><div class="wrap">
   <div class="kicker">Recognition &amp; education</div>
   <h2>Awards and education</h2>
   <p class="sub">Recognised for impact, and still learning — currently pursuing an MBA in HR.</p>
@@ -218,6 +305,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   <div class="cta" style="justify-content:center">
     <a class="btn btn-primary" href="mailto:syedaltaf@outlook.com">syedaltaf@outlook.com</a>
     <a class="btn btn-ghost" href="https://www.linkedin.com/in/syed-altaf-hr-data-analyst" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    <a class="btn btn-ghost" href="Syed_Altaf_CV.pdf" download>⬇ Download CV</a>
   </div>
 </div></section>
 
