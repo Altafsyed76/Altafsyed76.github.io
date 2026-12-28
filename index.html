@@ -25,7 +25,9 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-
 .navlinks{display:flex;gap:26px;font-size:.92rem}
 .navlinks a{color:var(--muted)}
 .navlinks a:hover{color:var(--text);text-decoration:none}
-@media(max-width:640px){.navlinks{display:none}}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:20px;width:42px;height:42px;cursor:pointer}
+@media(max-width:760px){.burger{display:flex;align-items:center;justify-content:center}.navlinks{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(10,22,40,.97);border-bottom:1px solid var(--line);padding:8px 24px 16px}.navlinks.open{display:flex}.navlinks a{padding:12px 0;border-bottom:1px solid var(--line);font-size:1rem}nav .wrap{position:relative}}
+@media(max-width:640px){.wrap{padding:0 16px}.hero{padding:56px 0 48px}section{padding:48px 0}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;gap:10px;margin-top:36px}.stat{padding:14px}.stat b{font-size:1.45rem}.card{padding:20px}.cta .btn{flex:1;text-align:center;padding:13px 14px}.card.award img.certimg{max-height:300px}.scrollbtn{width:38px;height:38px;font-size:18px}#toTop{right:14px;bottom:14px;width:44px;height:44px}h1{font-size:2.35rem}.kpis{grid-template-columns:repeat(3,1fr)}}
 
 /* Hero */
 .hero{position:relative;overflow:hidden;padding:92px 0 78px;background:
@@ -149,9 +151,9 @@ window.addEventListener("load",function(){ if(!location.hash) window.scrollTo(0,
 <body id="top">
 
 <nav><div class="wrap">
-  <a class="logo" href="#top" aria-label="Syed Altaf — home">Syed <span>Altaf</span></a>
-  <div class="navlinks">
-    <a href="#top">Home</a><a href="#awards">Certifications</a><a href="#dashboards">Dashboards</a><a href="#experience">Experience</a>
+  <a class="logo" href="/" aria-label="Syed Altaf — home">Syed <span>Altaf</span></a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button><div class="navlinks" id="navLinks">
+    <a href="/">Home</a><a href="#awards">Certifications</a><a href="#dashboards">Dashboards</a><a href="#experience">Experience</a>
     <a href="#skills">Skills</a><a href="#contact">Contact</a><a href="Syed_Altaf_CV.pdf" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">CV ↗</a>
   </div>
 </div></nav>
@@ -242,12 +244,12 @@ window.addEventListener("load",function(){ if(!location.hash) window.scrollTo(0,
   <h2>Certifications, awards and education</h2>
   <p class="sub">Recognised for impact, and still learning — currently pursuing an MBA in HR. Auto-scrolling — hover or touch to pause · scroll sideways to see all awards and course certificates.</p>
   <div class="scrollwrap"><button class="scrollbtn prev" type="button" aria-label="Previous">‹</button><div class="scrollbox" aria-label="Certifications and awards">
-    <div class="card award reveal"><a href="https://www.coursera.org/account/accomplishments/specialization/66XD8I7I56DU" target="_blank" rel="noopener"><img class="certimg" src="certificate-google-data-analytics.jpg" alt="Google Data Analytics Professional Certificate, Syed Altaf, Jan 14 2025"></a><div><h3>Google Data Analytics Specialization</h3><p>Google on Coursera — Jan 2025</p></div></div>
-    <div class="card award reveal"><a href="https://www.coursera.org/account/accomplishments/verify/NJ7AD6GUZTFC" target="_blank" rel="noopener"><img class="certimg" src="certificate-visual-analytics-tableau.jpg" alt="Visual Analytics with Tableau certificate, UC Davis, Syed Altaf"></a><div><h3>Visual Analytics with Tableau</h3><p>UC Davis on Coursera — 2019</p></div></div>
-    <div class="card award reveal"><a href="https://www.coursera.org/account/accomplishments/verify/6HMJVDH87N3D" target="_blank" rel="noopener"><img class="certimg" src="certificate-sql-for-data-science.jpg" alt="SQL for Data Science certificate, UC Davis, Syed Altaf"></a><div><h3>SQL for Data Science</h3><p>UC Davis on Coursera — 2019</p></div></div>
-    <div class="card award reveal"><img class="certimg" src="award-rockstar-data-wizard.jpg" alt="Rockstar Data Wizard trophy, Avance Consulting"><div><h3>Rockstar Data Wizard</h3><p>Avance Consulting — 2023</p></div></div>
-    <div class="card award reveal"><img class="certimg" src="award-avance-6-years.jpg" alt="Avance Consulting 6 years Outstanding Contribution award"><div><h3>6 Years Outstanding Contribution</h3><p>Avance Consulting</p></div></div>
-    <div class="card award reveal"><img class="certimg" src="award-avance-5-years.jpg" alt="Avance Consulting 5 years Outstanding Contribution award"><div><h3>5 Years Outstanding Contribution</h3><p>Avance Consulting</p></div></div>
+    <div class="card award reveal"><a href="https://www.coursera.org/account/accomplishments/specialization/66XD8I7I56DU" target="_blank" rel="noopener"><img loading="lazy" class="certimg" src="certificate-google-data-analytics.jpg" alt="Google Data Analytics Professional Certificate, Syed Altaf, Jan 14 2025"></a><div><h3>Google Data Analytics Specialization</h3><p>Google on Coursera — Jan 2025</p></div></div>
+    <div class="card award reveal"><a href="https://www.coursera.org/account/accomplishments/verify/NJ7AD6GUZTFC" target="_blank" rel="noopener"><img loading="lazy" class="certimg" src="certificate-visual-analytics-tableau.jpg" alt="Visual Analytics with Tableau certificate, UC Davis, Syed Altaf"></a><div><h3>Visual Analytics with Tableau</h3><p>UC Davis on Coursera — 2019</p></div></div>
+    <div class="card award reveal"><a href="https://www.coursera.org/account/accomplishments/verify/6HMJVDH87N3D" target="_blank" rel="noopener"><img loading="lazy" class="certimg" src="certificate-sql-for-data-science.jpg" alt="SQL for Data Science certificate, UC Davis, Syed Altaf"></a><div><h3>SQL for Data Science</h3><p>UC Davis on Coursera — 2019</p></div></div>
+    <div class="card award reveal"><img loading="lazy" class="certimg" src="award-rockstar-data-wizard.jpg" alt="Rockstar Data Wizard trophy, Avance Consulting"><div><h3>Rockstar Data Wizard</h3><p>Avance Consulting — 2023</p></div></div>
+    <div class="card award reveal"><img loading="lazy" class="certimg" src="award-avance-6-years.jpg" alt="Avance Consulting 6 years Outstanding Contribution award"><div><h3>6 Years Outstanding Contribution</h3><p>Avance Consulting</p></div></div>
+    <div class="card award reveal"><img loading="lazy" class="certimg" src="award-avance-5-years.jpg" alt="Avance Consulting 5 years Outstanding Contribution award"><div><h3>5 Years Outstanding Contribution</h3><p>Avance Consulting</p></div></div>
     <div class="card award reveal"><div class="medal">🏆</div><div><h3>Ace Award</h3><p>Broadridge — 2026</p></div></div>
     <div class="card award reveal"><div class="medal">🤝</div><div><h3>Team Collaboration Award</h3><p>Avance Consulting — 2024</p></div></div>
     <div class="card award reveal"><div class="medal">🎓</div><div><h3>MBA in Human Resources</h3><p>Symbiosis University, Pune — pursuing</p></div></div>
@@ -461,10 +463,13 @@ function copyTemplate(btn){
 }
 </script>
 <script>
-(function(){var box=document.querySelector('.scrollbox');if(!box)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var paused=false;['mouseenter','touchstart','focusin'].forEach(function(e){box.addEventListener(e,function(){paused=true},{passive:true})});['mouseleave','touchend','focusout'].forEach(function(e){box.addEventListener(e,function(){paused=false},{passive:true})});function stepBox(dir){var card=box.querySelector('.card');var step=card?card.offsetWidth+18:320;paused=true;box.scrollBy({left:dir*step,behavior:'smooth'});setTimeout(function(){paused=false},6000)}var pb=document.querySelector('.scrollbtn.prev'),nb=document.querySelector('.scrollbtn.next');if(pb)pb.addEventListener('click',function(){stepBox(-1)});if(nb)nb.addEventListener('click',function(){stepBox(1)});setInterval(function(){if(paused||document.hidden)return;var card=box.querySelector('.card');var step=card?card.offsetWidth+16:300;if(box.scrollLeft+box.clientWidth>=box.scrollWidth-10){box.scrollTo({left:0,behavior:'smooth'})}else{box.scrollBy({left:step,behavior:'smooth'})}},2800)})();
+(function(){var box=document.querySelector('.scrollbox');if(!box)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var paused=false,inView=false;var sec=document.getElementById('awards');if(sec&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){inView=e.isIntersecting})},{threshold:.25}).observe(sec)}else{inView=true}['mouseenter','touchstart','focusin'].forEach(function(e){box.addEventListener(e,function(){paused=true},{passive:true})});['mouseleave','touchend','focusout'].forEach(function(e){box.addEventListener(e,function(){paused=false},{passive:true})});function stepBox(dir){var card=box.querySelector('.card');var step=card?card.offsetWidth+18:320;paused=true;box.scrollBy({left:dir*step,behavior:'smooth'});setTimeout(function(){paused=false},6000)}var pb=document.querySelector('.scrollbtn.prev'),nb=document.querySelector('.scrollbtn.next');if(pb)pb.addEventListener('click',function(){stepBox(-1)});if(nb)nb.addEventListener('click',function(){stepBox(1)});setInterval(function(){if(paused||document.hidden||!inView)return;var card=box.querySelector('.card');var step=card?card.offsetWidth+16:300;if(box.scrollLeft+box.clientWidth>=box.scrollWidth-10){box.scrollTo({left:0,behavior:'smooth'})}else{box.scrollBy({left:step,behavior:'smooth'})}},2800)})();
 </script>
 <script>
 (function(){var b=document.getElementById('toTop');function t(){b.style.display=window.scrollY>500?'flex':'none'}window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})})();
+</script>
+<script>
+(function(){var b=document.querySelector('.burger'),n=document.getElementById('navLinks');if(!b||!n)return;b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open')})})})();
 </script>
 </body>
 </html>
