@@ -134,6 +134,11 @@ details.more ul{margin-top:10px}
 .opt-copy{background:transparent;color:var(--text);border:1px solid var(--line)}
 .modal-close{float:right;background:none;border:0;color:var(--muted);font-size:1.4rem;cursor:pointer;line-height:1}
 </style>
+<script>
+// Always start at the top on refresh (unless a section link like #dashboards was used)
+if("scrollRestoration" in history) history.scrollRestoration="manual";
+window.addEventListener("load",function(){ if(!location.hash) window.scrollTo(0,0); });
+</script>
 </head>
 <body>
 
